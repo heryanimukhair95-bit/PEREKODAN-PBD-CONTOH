@@ -1,0 +1,1697 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PEREKODAN PBD</title>
+    <style>
+:root {
+  color-scheme: light;
+  --ink: #213042;
+  --muted: #6b778b;
+  --line: #d9e2ee;
+  --panel: #ffffff;
+  --page: #eef7f6;
+  --brand: #0f766e;
+  --brand-dark: #115e59;
+  --accent: #f59e0b;
+  --ok: #15803d;
+  --danger: #be123c;
+  --shadow: 0 18px 45px rgba(28, 56, 77, 0.11);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(20, 184, 166, 0.16), transparent 34%),
+    linear-gradient(315deg, rgba(245, 158, 11, 0.14), transparent 30%),
+    var(--page);
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-header {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding: 22px clamp(16px, 4vw, 44px);
+  backdrop-filter: blur(14px);
+}
+
+.eyebrow {
+  color: var(--brand);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  line-height: 1.05;
+  margin-bottom: 0;
+}
+
+.status-pill {
+  background: #e7fbf7;
+  border: 1px solid #99f6e4;
+  border-radius: 999px;
+  color: var(--brand-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+.app-shell {
+  margin: 0 auto;
+  max-width: 1380px;
+  padding: 20px clamp(12px, 3vw, 32px) 40px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.tab-button,
+.bulk-actions button,
+.primary-button,
+.secondary-button,
+.tp-button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 42px;
+}
+
+.tab-button {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--muted);
+  font-weight: 700;
+  padding: 10px 16px;
+}
+
+.tab-button.active {
+  background: linear-gradient(135deg, #0f766e, #0891b2);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.input-panel,
+.dashboard-toolbar,
+.print-content {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.input-panel {
+  padding: clamp(14px, 2vw, 24px);
+}
+
+.form-grid,
+.filter-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(5, minmax(150px, 1fr));
+}
+
+label span,
+fieldset legend {
+  color: #344054;
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+input,
+select {
+  background: #fbfefd;
+  border: 1px solid #c9d2de;
+  border-radius: 12px;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 9px 11px;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 3px solid rgba(21, 94, 117, 0.22);
+  outline-offset: 2px;
+}
+
+.learning-panel {
+  background: #f7fcfb;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 18px 0 14px;
+  padding: 14px;
+}
+
+.checkbox-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+}
+
+.check-card {
+  background: #ffffff;
+  align-items: flex-start;
+  border: 1px solid #d7dee9;
+  border-radius: 14px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  min-height: 72px;
+  padding: 10px;
+}
+
+.check-card input {
+  accent-color: var(--brand);
+  margin-top: 4px;
+  min-height: auto;
+  width: auto;
+}
+
+.check-card strong,
+.standard-cell strong {
+  display: block;
+}
+
+.check-card small,
+.analysis-table th small,
+.analysis-table td small,
+.standard-cell small,
+.tp-date {
+  color: var(--muted);
+  display: block;
+  font-size: 0.78rem;
+  margin-top: 3px;
+}
+
+.bulk-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+
+.bulk-actions span {
+  color: var(--muted);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.bulk-actions button,
+.secondary-button {
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 700;
+  padding: 8px 12px;
+}
+
+.bulk-actions button[data-bulk-tp="1"],
+.tp-button[data-tp="1"] {
+  --tp-bg: #fff7ed;
+  --tp-border: #fdba74;
+  --tp-color: #9a3412;
+  --tp-selected: #ea580c;
+}
+
+.bulk-actions button[data-bulk-tp="2"],
+.tp-button[data-tp="2"] {
+  --tp-bg: #fefce8;
+  --tp-border: #fde047;
+  --tp-color: #854d0e;
+  --tp-selected: #ca8a04;
+}
+
+.bulk-actions button[data-bulk-tp="3"],
+.tp-button[data-tp="3"] {
+  --tp-bg: #ecfdf5;
+  --tp-border: #86efac;
+  --tp-color: #166534;
+  --tp-selected: #16a34a;
+}
+
+.bulk-actions button[data-bulk-tp="4"],
+.tp-button[data-tp="4"] {
+  --tp-bg: #eff6ff;
+  --tp-border: #93c5fd;
+  --tp-color: #1d4ed8;
+  --tp-selected: #2563eb;
+}
+
+.bulk-actions button[data-bulk-tp="5"],
+.tp-button[data-tp="5"] {
+  --tp-bg: #f0fdfa;
+  --tp-border: #5eead4;
+  --tp-color: #0f766e;
+  --tp-selected: #0d9488;
+}
+
+.bulk-actions button[data-bulk-tp="6"],
+.tp-button[data-tp="6"] {
+  --tp-bg: #f5f3ff;
+  --tp-border: #c4b5fd;
+  --tp-color: #6d28d9;
+  --tp-selected: #7c3aed;
+}
+
+.bulk-actions button[data-bulk-tp="TD"],
+.tp-button[data-tp="TD"] {
+  --tp-bg: #fff1f2;
+  --tp-border: #fda4af;
+  --tp-color: #be123c;
+  --tp-selected: #be123c;
+}
+
+.bulk-actions button[data-bulk-tp],
+.tp-button {
+  background: var(--tp-bg);
+  border-color: var(--tp-border);
+  color: var(--tp-color);
+}
+
+.bulk-actions button:hover,
+.secondary-button:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: #e7f7f4;
+  color: #243041;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.record-table th:first-child,
+.record-table td:first-child {
+  text-align: center;
+  width: 54px;
+}
+
+.student-name {
+  font-weight: 750;
+  min-width: 220px;
+}
+
+.tp-options {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(7, minmax(54px, 1fr));
+  min-width: 430px;
+}
+
+.tp-button {
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 7px 8px;
+}
+
+.tp-button.selected {
+  background: var(--tp-selected);
+  border-color: var(--tp-selected);
+  color: #ffffff;
+  box-shadow: 0 10px 18px rgba(15, 118, 110, 0.16);
+  transform: translateY(-1px);
+}
+
+.tp-button.td.selected {
+  background: var(--tp-selected);
+  border-color: var(--tp-selected);
+}
+
+.form-footer,
+.dashboard-toolbar {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.form-footer {
+  margin-top: 16px;
+}
+
+.form-footer p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #0f766e, #0891b2);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 10px 16px;
+}
+
+.primary-button:hover {
+  background: linear-gradient(135deg, #115e59, #0e7490);
+}
+
+.dashboard-toolbar {
+  margin-bottom: 16px;
+  padding: 16px;
+}
+
+.filter-grid {
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.print-content {
+  padding: clamp(14px, 2.2vw, 26px);
+}
+
+.report-heading,
+.report-meta,
+.summary-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.report-heading {
+  align-items: end;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 18px;
+}
+
+.report-heading h2 {
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  margin-bottom: 0;
+}
+
+.report-meta {
+  grid-template-columns: repeat(2, 150px);
+}
+
+.report-meta div,
+.summary-grid article {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+dd {
+  font-size: 1.45rem;
+  font-weight: 850;
+  margin: 4px 0 0;
+}
+
+.summary-grid {
+  grid-template-columns: 2fr 1fr;
+  margin-bottom: 16px;
+}
+
+.summary-grid h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.summary-bars {
+  display: grid;
+  gap: 8px;
+}
+
+.bar-row {
+  align-items: center;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 52px 1fr 42px;
+}
+
+.bar-track {
+  background: #edf2f5;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  background: var(--accent);
+  height: 100%;
+}
+
+.large-number {
+  color: var(--brand);
+  font-size: 2.6rem;
+  font-weight: 850;
+  line-height: 1;
+  margin: 0;
+}
+
+.analysis-table th:first-child,
+.analysis-table td:first-child {
+  min-width: 210px;
+}
+
+.analysis-table th:nth-child(2),
+.analysis-table td:nth-child(2) {
+  min-width: 120px;
+}
+
+.analysis-table th:nth-child(3),
+.analysis-table td:nth-child(3) {
+  min-width: 240px;
+}
+
+.analysis-table th:nth-child(4),
+.analysis-table td:nth-child(4) {
+  min-width: 92px;
+}
+
+.sp-header {
+  text-align: center;
+}
+
+.average-cell {
+  color: var(--brand-dark);
+  font-weight: 850;
+  text-align: center;
+}
+
+.tp-cell {
+  font-weight: 850;
+  min-width: 84px;
+  text-align: center;
+}
+
+.td-mark {
+  color: var(--danger);
+}
+
+.empty-state {
+  color: var(--muted);
+  padding: 22px;
+  text-align: center;
+}
+
+.status-modal[hidden] {
+  display: none;
+}
+
+.status-modal {
+  align-items: center;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 18px;
+  position: fixed;
+  z-index: 20;
+}
+
+.status-card {
+  background: #ffffff;
+  border: 1px solid #d9e2ee;
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.22);
+  max-width: 420px;
+  padding: 26px;
+  text-align: center;
+  width: min(100%, 420px);
+}
+
+.status-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+.status-card p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.status-loader {
+  animation: spin 0.9s linear infinite;
+  border: 5px solid #ccfbf1;
+  border-radius: 999px;
+  border-top-color: var(--brand);
+  height: 52px;
+  margin: 0 auto 16px;
+  width: 52px;
+}
+
+.status-modal[data-type="success"] .status-card {
+  border-top: 7px solid var(--ok);
+}
+
+.status-modal[data-type="error"] .status-card {
+  border-top: 7px solid var(--danger);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1080px) {
+  .form-grid,
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+
+  .checkbox-grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  .dashboard-toolbar,
+  .form-footer,
+  .report-heading {
+    align-items: stretch;
+    flex-direction: column;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-grid,
+  .filter-grid,
+  .checkbox-grid,
+  .summary-grid,
+  .report-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .tp-options {
+    grid-template-columns: repeat(4, minmax(54px, 1fr));
+    min-width: 320px;
+  }
+
+  .toolbar-actions {
+    justify-content: stretch;
+  }
+
+  .toolbar-actions button,
+  .form-footer button {
+    width: 100%;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .app-header,
+  .tabs,
+  .dashboard-toolbar {
+    display: none;
+  }
+
+  .app-shell {
+    max-width: none;
+    padding: 0;
+  }
+
+  .tab-panel {
+    display: block;
+  }
+
+  #recordTab {
+    display: none;
+  }
+
+  .print-content {
+    border: 0;
+    box-shadow: none;
+    width: 210mm;
+    min-height: 297mm;
+  }
+
+  .summary-grid,
+  .report-heading {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Sistem Rekod Pentaksiran Bilik Darjah</p>
+        <h1>PEREKODAN PBD</h1>
+      </div>
+      <div class="status-pill" id="saveStatus">Sedia digunakan</div>
+    </header>
+
+    <main class="app-shell">
+      <nav class="tabs" aria-label="Navigasi utama">
+        <button class="tab-button active" type="button" data-tab="record">Borang Rekod</button>
+        <button class="tab-button" type="button" data-tab="dashboard">Dashboard Analisis</button>
+      </nav>
+
+      <section class="tab-panel active" id="recordTab">
+        <form class="input-panel" id="recordForm" novalidate>
+          <div class="form-grid">
+            <label>
+              <span>Tarikh</span>
+              <input id="recordDate" type="date" required />
+            </label>
+            <label>
+              <span>Subjek</span>
+              <select id="subjectSelect" required></select>
+            </label>
+            <label>
+              <span>Standard Kandungan</span>
+              <select id="contentSelect" required></select>
+            </label>
+            <label>
+              <span>Kemahiran</span>
+              <select id="skillSelect" required></select>
+            </label>
+            <label>
+              <span>Kelas</span>
+              <select id="classSelect" required></select>
+            </label>
+          </div>
+
+          <fieldset class="learning-panel">
+            <legend>Standard Pembelajaran</legend>
+            <div class="checkbox-grid" id="learningCheckboxes"></div>
+          </fieldset>
+
+          <div class="bulk-actions" aria-label="Tetapan pantas tahap penguasaan">
+            <span>Pilih semua:</span>
+            <button type="button" data-bulk-tp="1">TP 1</button>
+            <button type="button" data-bulk-tp="2">TP 2</button>
+            <button type="button" data-bulk-tp="3">TP 3</button>
+            <button type="button" data-bulk-tp="4">TP 4</button>
+            <button type="button" data-bulk-tp="5">TP 5</button>
+            <button type="button" data-bulk-tp="6">TP 6</button>
+            <button type="button" data-bulk-tp="TD">TD</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="record-table">
+              <thead>
+                <tr>
+                  <th>Bil</th>
+                  <th>Nama Murid</th>
+                  <th colspan="7">Tahap Penguasaan</th>
+                </tr>
+              </thead>
+              <tbody id="studentRows">
+                <tr>
+                  <td colspan="9" class="empty-state">Pilih kelas untuk memaparkan senarai murid.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="form-footer">
+            <p id="recordSummary">Tiada murid dipilih.</p>
+            <button class="primary-button" type="submit">Simpan Rekod</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="tab-panel" id="dashboardTab">
+        <div class="dashboard-toolbar">
+          <div class="filter-grid">
+            <label>
+              <span>Tapis Kelas</span>
+              <select id="filterClass"></select>
+            </label>
+            <label>
+              <span>Tapis Subjek</span>
+              <select id="filterSubject"></select>
+            </label>
+            <label>
+              <span>Tapis Standard Kandungan</span>
+              <select id="filterContent"></select>
+            </label>
+            <label>
+              <span>Tapis Standard Pembelajaran</span>
+              <select id="filterLearning"></select>
+            </label>
+            <label>
+              <span>Tarikh Mula</span>
+              <input id="filterStart" type="date" />
+            </label>
+            <label>
+              <span>Tarikh Akhir</span>
+              <input id="filterEnd" type="date" />
+            </label>
+          </div>
+          <div class="toolbar-actions">
+            <button class="secondary-button" type="button" id="resetFilters">Reset Tapisan</button>
+            <button class="primary-button" type="button" onclick="printReport()">Cetak Laporan</button>
+          </div>
+        </div>
+
+        <div class="print-content">
+          <div class="table-wrap report-table-wrap">
+            <table class="analysis-table">
+              <thead id="analysisHead"></thead>
+              <tbody id="analysisBody">
+                <tr>
+                  <td class="empty-state">Belum ada rekod disimpan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="status-modal" id="statusModal" aria-live="polite" hidden>
+      <div class="status-card" role="status">
+        <div class="status-loader" id="statusLoader"></div>
+        <h2 id="statusTitle">Menyimpan Rekod</h2>
+        <p id="statusMessage">Sila tunggu sebentar.</p>
+        <button class="secondary-button" id="statusClose" type="button" hidden>Tutup</button>
+      </div>
+    </div>
+
+    <script>
+const SHEET_URLS = {
+  students:
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vRCoYn60xuuHBqIO5lhYbVavc6rpvO98kKMkmg1WtgwiGLXMJVLD8HFXa3UQ0hwrga_wYPr4dkTv4AJ/pub?gid=1626540029&single=true&output=csv",
+  standards:
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vRCoYn60xuuHBqIO5lhYbVavc6rpvO98kKMkmg1WtgwiGLXMJVLD8HFXa3UQ0hwrga_wYPr4dkTv4AJ/pub?gid=0&single=true&output=csv",
+  skills:
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vRCoYn60xuuHBqIO5lhYbVavc6rpvO98kKMkmg1WtgwiGLXMJVLD8HFXa3UQ0hwrga_wYPr4dkTv4AJ/pub?gid=429299684&single=true&output=csv",
+};
+
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbrUGEFkp0ME8vAP4mBAo2D0tHgCcnwxiQOaCMkNiw9ojVTSIY_LsDsBa1g3rYOIHOdw/exec";
+const STORAGE_KEY = "perekodan-pbd-records";
+let records = [];
+let currentSelections = {};
+let appData = {
+  classes: {},
+  subjects: [],
+  skills: [],
+};
+
+const el = {
+  saveStatus: document.querySelector("#saveStatus"),
+  tabs: document.querySelectorAll(".tab-button"),
+  recordTab: document.querySelector("#recordTab"),
+  dashboardTab: document.querySelector("#dashboardTab"),
+  recordForm: document.querySelector("#recordForm"),
+  recordDate: document.querySelector("#recordDate"),
+  subjectSelect: document.querySelector("#subjectSelect"),
+  contentSelect: document.querySelector("#contentSelect"),
+  skillSelect: document.querySelector("#skillSelect"),
+  classSelect: document.querySelector("#classSelect"),
+  learningCheckboxes: document.querySelector("#learningCheckboxes"),
+  studentRows: document.querySelector("#studentRows"),
+  recordSummary: document.querySelector("#recordSummary"),
+  filterClass: document.querySelector("#filterClass"),
+  filterSubject: document.querySelector("#filterSubject"),
+  filterContent: document.querySelector("#filterContent"),
+  filterLearning: document.querySelector("#filterLearning"),
+  filterStart: document.querySelector("#filterStart"),
+  filterEnd: document.querySelector("#filterEnd"),
+  resetFilters: document.querySelector("#resetFilters"),
+  analysisHead: document.querySelector("#analysisHead"),
+  analysisBody: document.querySelector("#analysisBody"),
+  statusModal: document.querySelector("#statusModal"),
+  statusLoader: document.querySelector("#statusLoader"),
+  statusTitle: document.querySelector("#statusTitle"),
+  statusMessage: document.querySelector("#statusMessage"),
+  statusClose: document.querySelector("#statusClose"),
+};
+
+async function init() {
+  el.recordDate.value = getTodayMalaysia();
+  bindEvents();
+  setStatus("Memuat naik data daripada Google Sheet...", false);
+  await loadSheetData();
+  await loadRecordData();
+  populateSubjectOptions();
+  populateClassOptions();
+  syncDependentFields();
+  renderStudents();
+  renderFilters();
+  renderDashboard();
+}
+
+function bindEvents() {
+  el.tabs.forEach((button) => {
+    button.addEventListener("click", () => switchTab(button.dataset.tab));
+  });
+
+  el.subjectSelect.addEventListener("change", () => {
+    syncDependentFields();
+    currentSelections = {};
+    renderStudents();
+  });
+
+  el.contentSelect.addEventListener("change", () => {
+    syncDependentFields();
+    currentSelections = {};
+    renderStudents();
+  });
+
+  el.classSelect.addEventListener("change", () => {
+    currentSelections = {};
+    renderStudents();
+  });
+
+  document.querySelectorAll("[data-bulk-tp]").forEach((button) => {
+    button.addEventListener("click", () => applyBulkTp(button.dataset.bulkTp));
+  });
+
+  el.recordForm.addEventListener("submit", saveRecordBatch);
+
+  [el.filterClass, el.filterSubject, el.filterContent, el.filterLearning, el.filterStart, el.filterEnd].forEach((field) => {
+    field.addEventListener("input", renderDashboard);
+  });
+
+  el.resetFilters.addEventListener("click", () => {
+    el.filterClass.value = "all";
+    el.filterSubject.value = "all";
+    el.filterContent.value = "all";
+    el.filterLearning.value = "all";
+    el.filterStart.value = "";
+    el.filterEnd.value = "";
+    renderDashboard();
+  });
+
+  el.statusClose.addEventListener("click", hideStatusPopup);
+}
+
+async function loadSheetData() {
+  try {
+    const [studentCsv, standardCsv, skillCsv] = await Promise.all([
+      fetchCsv(SHEET_URLS.students),
+      fetchCsv(SHEET_URLS.standards),
+      fetchCsv(SHEET_URLS.skills),
+    ]);
+
+    appData = {
+      classes: buildClasses(studentCsv),
+      subjects: buildSubjects(standardCsv),
+      skills: buildSkills(skillCsv),
+    };
+
+    if (!Object.keys(appData.classes).length || !appData.subjects.length || !appData.skills.length) {
+      throw new Error("Data Google Sheet tidak lengkap.");
+    }
+
+    setStatus("Data Google Sheet berjaya dimuat naik.", false);
+  } catch (error) {
+    console.error(error);
+    appData = { classes: {}, subjects: [], skills: [] };
+    setStatus("Data Google Sheet gagal dimuat naik. Semak pautan publish CSV.", true);
+  }
+}
+
+async function loadRecordData() {
+  if (!APPS_SCRIPT_URL) {
+    records = normalizeRecords(loadLocalRecords());
+    return;
+  }
+
+  try {
+    const response = await fetch(`${APPS_SCRIPT_URL}?action=list&ts=${Date.now()}`, {
+      cache: "no-store",
+    });
+    if (!response.ok) throw new Error(`Rekod gagal dimuat: ${response.status}`);
+
+    const payload = await response.json();
+    records = normalizeRecords(Array.isArray(payload.records) ? payload.records : []);
+    saveLocalRecords();
+    setStatus("Rekod Google Sheet berjaya dimuat naik.", false);
+  } catch (error) {
+    console.error(error);
+    records = normalizeRecords(loadLocalRecords());
+    setStatus("Rekod Google Sheet gagal dimuat. Paparan menggunakan salinan setempat.", true);
+  }
+}
+
+async function fetchCsv(url) {
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) throw new Error(`CSV gagal dimuat: ${response.status}`);
+  return parseCsv(await response.text());
+}
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let value = "";
+  let inQuotes = false;
+
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    const next = text[index + 1];
+
+    if (char === '"' && inQuotes && next === '"') {
+      value += '"';
+      index += 1;
+    } else if (char === '"') {
+      inQuotes = !inQuotes;
+    } else if (char === "," && !inQuotes) {
+      row.push(value.trim());
+      value = "";
+    } else if ((char === "\n" || char === "\r") && !inQuotes) {
+      if (char === "\r" && next === "\n") index += 1;
+      row.push(value.trim());
+      if (row.some(Boolean)) rows.push(row);
+      row = [];
+      value = "";
+    } else {
+      value += char;
+    }
+  }
+
+  row.push(value.trim());
+  if (row.some(Boolean)) rows.push(row);
+  return rows;
+}
+
+function withoutHeader(rows, headerLabels) {
+  const first = rows[0] || [];
+  const hasHeader = headerLabels.every((label, index) => normalize(first[index]) === normalize(label));
+  return hasHeader ? rows.slice(1) : rows;
+}
+
+function buildClasses(rows) {
+  const classes = {};
+  withoutHeader(rows, ["KELAS", "NAMA MURID"]).forEach(([className, student]) => {
+    if (!className || !student) return;
+    if (!classes[className]) classes[className] = [];
+    if (!classes[className].includes(student)) classes[className].push(student);
+  });
+  return classes;
+}
+
+function buildSubjects(rows) {
+  const subjects = new Map();
+  withoutHeader(rows, ["SUBJEK", "STANDARD KANDUNGAN", "STANDARD PEMBELAJARAN"]).forEach(
+    ([subjectName, contentText, learningText]) => {
+      if (!subjectName || !contentText || !learningText) return;
+      if (!subjects.has(subjectName)) {
+        subjects.set(subjectName, { name: subjectName, contents: new Map() });
+      }
+
+      const subject = subjects.get(subjectName);
+      if (!subject.contents.has(contentText)) {
+        const contentParts = splitStandardText(contentText);
+        subject.contents.set(contentText, {
+          id: `${subjectName}|${contentText}`,
+          raw: contentText,
+          code: contentParts.code,
+          title: contentParts.title,
+          learning: new Map(),
+        });
+      }
+
+      const learningParts = splitStandardText(learningText);
+      subject.contents.get(contentText).learning.set(learningText, {
+        raw: learningText,
+        code: learningParts.code,
+        title: learningParts.title,
+      });
+    },
+  );
+
+  return [...subjects.values()].map((subject) => ({
+    ...subject,
+    contents: [...subject.contents.values()].map((content) => ({
+      ...content,
+      learning: [...content.learning.values()],
+    })),
+  }));
+}
+
+function buildSkills(rows) {
+  return unique(withoutHeader(rows, ["KEMAHIRAN"]).map(([skill]) => skill).filter(Boolean));
+}
+
+function populateSubjectOptions() {
+  el.subjectSelect.innerHTML = appData.subjects.length
+    ? appData.subjects.map((subject) => `<option value="${escapeAttr(subject.name)}">${escapeHtml(subject.name)}</option>`).join("")
+    : '<option value="">Tiada data subjek</option>';
+}
+
+function populateClassOptions() {
+  el.classSelect.innerHTML =
+    '<option value="">Pilih kelas</option>' +
+    Object.keys(appData.classes)
+      .map((className) => `<option value="${escapeAttr(className)}">${escapeHtml(className)}</option>`)
+      .join("");
+}
+
+function syncDependentFields() {
+  const previousContent = el.contentSelect.value;
+  const contents = getSubjectContents();
+  el.contentSelect.innerHTML = contents.length
+    ? contents.map((content) => `<option value="${escapeAttr(content.id)}">${escapeHtml(content.raw)}</option>`).join("")
+    : '<option value="">Tiada Standard Kandungan</option>';
+  if (previousContent && contents.some((content) => content.id === previousContent)) {
+    el.contentSelect.value = previousContent;
+  }
+
+  const content = getSelectedContent();
+  el.skillSelect.innerHTML = appData.skills.length
+    ? appData.skills.map((skill) => `<option value="${escapeAttr(skill)}">${escapeHtml(skill)}</option>`).join("")
+    : '<option value="">Tiada kemahiran</option>';
+
+  el.learningCheckboxes.innerHTML = content?.learning?.length
+    ? content.learning
+    .map(
+      (item, index) => `
+        <label class="check-card">
+          <input type="checkbox" value="${escapeAttr(item.raw)}" ${index === 0 ? "checked" : ""} />
+          <span><strong>${escapeHtml(item.code)}</strong><small>${escapeHtml(item.title)}</small></span>
+        </label>
+      `,
+    )
+    .join("")
+    : '<p class="empty-state">Tiada Standard Pembelajaran untuk pilihan ini.</p>';
+}
+
+function getSelectedSubject() {
+  return appData.subjects.find((subject) => subject.name === el.subjectSelect.value) || appData.subjects[0];
+}
+
+function getSubjectContents() {
+  return getSelectedSubject()?.contents || [];
+}
+
+function getSelectedContent() {
+  return getSubjectContents().find((content) => content.id === el.contentSelect.value) || getSubjectContents()[0];
+}
+
+function getSelectedLearning() {
+  const content = getSelectedContent();
+  const checked = [...el.learningCheckboxes.querySelectorAll("input:checked")].map((input) => input.value);
+  return content?.learning?.filter((item) => checked.includes(item.raw)) || [];
+}
+
+function renderStudents() {
+  const className = el.classSelect.value;
+  const students = appData.classes[className] || [];
+
+  if (!students.length) {
+    el.studentRows.innerHTML = '<tr><td colspan="9" class="empty-state">Pilih kelas untuk memaparkan senarai murid.</td></tr>';
+    updateRecordSummary();
+    return;
+  }
+
+  el.studentRows.innerHTML = students
+    .map(
+      (name, index) => `
+        <tr>
+          <td>${index + 1}</td>
+          <td class="student-name">${escapeHtml(name)}</td>
+          <td colspan="7">
+            <div class="tp-options" data-student="${escapeAttr(name)}">
+              ${["1", "2", "3", "4", "5", "6", "TD"]
+                .map((tp) => `<button type="button" class="tp-button ${tp === "TD" ? "td" : ""}" data-tp="${tp}">${tp === "TD" ? "TD" : `TP ${tp}`}</button>`)
+                .join("")}
+            </div>
+          </td>
+        </tr>
+      `,
+    )
+    .join("");
+
+  el.studentRows.querySelectorAll(".tp-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const student = button.closest(".tp-options").dataset.student;
+      currentSelections[student] = button.dataset.tp;
+      renderTpSelection(student);
+      updateRecordSummary();
+    });
+  });
+
+  updateRecordSummary();
+}
+
+function renderTpSelection(student) {
+  const row = el.studentRows.querySelector(`[data-student="${CSS.escape(student)}"]`);
+  row.querySelectorAll(".tp-button").forEach((button) => {
+    button.classList.toggle("selected", button.dataset.tp === currentSelections[student]);
+  });
+}
+
+function applyBulkTp(tp) {
+  const students = appData.classes[el.classSelect.value] || [];
+  students.forEach((student) => {
+    currentSelections[student] = tp;
+    renderTpSelection(student);
+  });
+  updateRecordSummary();
+}
+
+function updateRecordSummary() {
+  const students = appData.classes[el.classSelect.value] || [];
+  const selected = students.filter((student) => currentSelections[student]).length;
+  el.recordSummary.textContent = students.length
+    ? `${selected}/${students.length} murid telah ditetapkan TP.`
+    : "Tiada murid dipilih.";
+}
+
+async function saveRecordBatch(event) {
+  event.preventDefault();
+  const learning = getSelectedLearning();
+  const students = appData.classes[el.classSelect.value] || [];
+
+  if (!students.length || !learning.length) {
+    setStatus("Sila pilih kelas dan sekurang-kurangnya satu Standard Pembelajaran.", true);
+    showStatusPopup("error", "Tidak Dapat Menyimpan", "Sila pilih kelas dan sekurang-kurangnya satu Standard Pembelajaran.");
+    return;
+  }
+
+  const missing = students.filter((student) => !currentSelections[student]);
+  if (missing.length) {
+    setStatus("Lengkapkan TP atau TD untuk semua murid sebelum menyimpan.", true);
+    showStatusPopup("error", "Tidak Dapat Menyimpan", "Lengkapkan TP atau TD untuk semua murid sebelum menyimpan.");
+    return;
+  }
+
+  const content = getSelectedContent();
+  const timestamp = new Date().toISOString();
+  const nextRecords = [];
+
+  students.forEach((student) => {
+    learning.forEach((standard) => {
+      nextRecords.push({
+        id: `${el.classSelect.value}|${student}|${el.subjectSelect.value}|${content.raw}|${standard.raw}`,
+        timestamp,
+        date: el.recordDate.value,
+        student,
+        subject: el.subjectSelect.value,
+        theme: el.subjectSelect.value,
+        contentCode: content.code,
+        contentTitle: content.title,
+        contentRaw: content.raw,
+        learningCode: standard.code,
+        learningTitle: standard.title,
+        learningRaw: standard.raw,
+        skill: el.skillSelect.value,
+        className: el.classSelect.value,
+        tp: currentSelections[student],
+      });
+    });
+  });
+
+  setStatus("Menyimpan rekod...", false);
+  showStatusPopup("loading", "Menyimpan Rekod", `${nextRecords.length} rekod sedang dihantar ke Google Sheet.`);
+  const saved = await saveRecordBatchToStore(nextRecords);
+  if (!saved) {
+    showStatusPopup("error", "Simpanan Gagal", "Rekod gagal disimpan ke Google Sheet. Semak sambungan dan akses Apps Script.");
+    return;
+  }
+
+  currentSelections = {};
+  renderStudents();
+  renderFilters();
+  renderDashboard();
+  setStatus("Rekod berjaya disimpan dan dikemaskini.", false);
+  showStatusPopup("success", "Rekod Berjaya Disimpan", `${nextRecords.length} rekod telah disimpan dan dashboard dikemaskini.`);
+}
+
+async function saveRecordBatchToStore(nextRecords) {
+  if (!APPS_SCRIPT_URL) {
+    mergeRecords(nextRecords);
+    saveLocalRecords();
+    return true;
+  }
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      body: JSON.stringify({
+        action: "saveRecords",
+        records: nextRecords,
+      }),
+      method: "POST",
+      mode: "no-cors",
+    });
+    mergeRecords(nextRecords);
+    saveLocalRecords();
+    return true;
+  } catch (error) {
+    console.error(error);
+    setStatus("Rekod gagal disimpan ke Google Sheet. Semak URL Apps Script dan akses Web App.", true);
+    return false;
+  }
+}
+
+function mergeRecords(nextRecords) {
+  normalizeRecords(nextRecords).forEach((nextRecord) => {
+    const existingIndex = records.findIndex((record) => record.id === nextRecord.id);
+    if (existingIndex >= 0) {
+      records[existingIndex] = nextRecord;
+    } else {
+      records.push(nextRecord);
+    }
+  });
+}
+
+function setStatus(message, isError) {
+  el.saveStatus.textContent = message;
+  el.saveStatus.style.borderColor = isError ? "#fecdd3" : "#b9d6de";
+  el.saveStatus.style.background = isError ? "#fff1f2" : "#e8f3f6";
+  el.saveStatus.style.color = isError ? "#9f1239" : "#0f4657";
+}
+
+function showStatusPopup(type, title, message) {
+  el.statusModal.hidden = false;
+  el.statusModal.dataset.type = type;
+  el.statusTitle.textContent = title;
+  el.statusMessage.textContent = message;
+  el.statusLoader.hidden = type !== "loading";
+  el.statusClose.hidden = type === "loading";
+}
+
+function hideStatusPopup() {
+  el.statusModal.hidden = true;
+}
+
+function switchTab(tab) {
+  el.tabs.forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
+  el.recordTab.classList.toggle("active", tab === "record");
+  el.dashboardTab.classList.toggle("active", tab === "dashboard");
+  if (tab === "dashboard") {
+    loadRecordData().then(() => {
+      renderFilters();
+      renderDashboard();
+    });
+  }
+}
+
+function renderFilters() {
+  const selected = {
+    className: el.filterClass.value || "all",
+    subject: el.filterSubject.value || "all",
+    content: el.filterContent.value || "all",
+    learning: el.filterLearning.value || "all",
+  };
+  const classes = unique(records.map((record) => record.className)).sort(naturalSort);
+  const subjects = unique(records.map(getRecordSubject)).sort(naturalSort);
+  const contents = unique(
+    records.map((record) => `${getRecordSubject(record)}|${record.contentRaw || `${record.contentCode} ${record.contentTitle}`}`),
+  ).sort(naturalSort);
+  const learning = unique(records.map((record) => `${record.learningCode}|${record.learningTitle}`));
+
+  el.filterClass.innerHTML = buildOptionHtml("Semua Kelas", classes.map((className) => [className, className]));
+  el.filterSubject.innerHTML = buildOptionHtml("Semua Subjek", subjects.map((subject) => [subject, subject]));
+  el.filterContent.innerHTML = buildOptionHtml(
+    "Semua Standard Kandungan",
+    contents.map((value) => {
+      const [subject, content] = value.split("|");
+      return [value, `${content} (${subject})`];
+    }),
+  );
+  el.filterLearning.innerHTML =
+    '<option value="all">Semua Standard Pembelajaran</option>' +
+    learning
+      .map((value) => {
+        const [code, title] = value.split("|");
+        return `<option value="${code}">${code} ${title}</option>`;
+      })
+      .join("");
+
+  restoreFilterValue(el.filterClass, selected.className);
+  restoreFilterValue(el.filterSubject, selected.subject);
+  restoreFilterValue(el.filterContent, selected.content);
+  restoreFilterValue(el.filterLearning, selected.learning);
+}
+
+function renderDashboard() {
+  const filtered = getFilteredRecords();
+  const learningColumns = getLearningColumns(filtered);
+  const rows = groupByStudentAndContent(filtered);
+
+  if (!filtered.length) {
+    el.analysisHead.innerHTML = "";
+    el.analysisBody.innerHTML = '<tr><td class="empty-state">Belum ada rekod untuk tapisan semasa.</td></tr>';
+    return;
+  }
+
+  el.analysisHead.innerHTML = `
+    <tr>
+      <th>Nama Murid</th>
+      <th>Kelas</th>
+      <th>Standard Kandungan</th>
+      ${learningColumns
+        .map((column) => `<th class="sp-header">${column.code}<small>${column.skill}</small></th>`)
+        .join("")}
+      <th>Purata TP</th>
+    </tr>
+  `;
+
+  el.analysisBody.innerHTML = rows
+    .map(({ student, className, contentLabel, standardsByCode }) => {
+      const numericTp = learningColumns
+        .map((column) => standardsByCode[column.code]?.tp)
+        .filter((tp) => tp && tp !== "TD")
+        .map(Number);
+      return `
+        <tr>
+          <td><strong>${student}</strong></td>
+          <td>${className}</td>
+          <td class="standard-cell">${contentLabel}</td>
+          ${learningColumns.map((column) => renderTpCell(standardsByCode[column.code])).join("")}
+          <td class="average-cell">${formatAverage(average(numericTp))}</td>
+        </tr>
+      `;
+    })
+    .join("");
+}
+
+function getFilteredRecords() {
+  return records.filter((record) => {
+    const recordSubject = getRecordSubject(record);
+    const recordContent = `${recordSubject}|${record.contentRaw || `${record.contentCode} ${record.contentTitle}`}`;
+    if (el.filterClass.value !== "all" && record.className !== el.filterClass.value) return false;
+    if (el.filterSubject.value !== "all" && recordSubject !== el.filterSubject.value) return false;
+    if (el.filterContent.value !== "all" && recordContent !== el.filterContent.value) return false;
+    if (el.filterLearning.value !== "all" && record.learningCode !== el.filterLearning.value) return false;
+    if (el.filterStart.value && record.date < el.filterStart.value) return false;
+    if (el.filterEnd.value && record.date > el.filterEnd.value) return false;
+    return true;
+  });
+}
+
+function groupByStudentAndContent(source) {
+  const grouped = new Map();
+  source.forEach((record) => {
+    const key = `${record.student}|${record.className}|${record.contentCode}`;
+    if (!grouped.has(key)) {
+      grouped.set(key, {
+        student: record.student,
+        className: record.className,
+        contentLabel: `<strong>${record.contentCode} ${record.contentTitle}</strong><small>${record.skill}</small>`,
+        standardsByCode: {},
+      });
+    }
+    grouped.get(key).standardsByCode[record.learningCode] = record;
+  });
+  return [...grouped.values()].sort(
+    (a, b) => a.student.localeCompare(b.student) || a.contentLabel.localeCompare(b.contentLabel),
+  );
+}
+
+function getLearningColumns(source) {
+  const columns = new Map();
+  source.forEach((record) => {
+    if (!columns.has(record.learningCode)) {
+      columns.set(record.learningCode, {
+        code: record.learningCode,
+        skill: record.skill,
+      });
+    }
+  });
+  return [...columns.values()].sort((a, b) => naturalSort(a.code, b.code));
+}
+
+function renderTpCell(record) {
+  if (!record) return '<td class="tp-cell">-</td>';
+  const markClass = record.tp === "TD" ? "td-mark" : "";
+  return `
+    <td class="tp-cell ${markClass}">
+      ${record.tp === "TD" ? "TD" : `TP ${record.tp}`}
+      <span class="tp-date">${formatShortDate(record.date)}</span>
+    </td>
+  `;
+}
+
+function printReport() {
+  const source = document.querySelector(".print-content");
+  const printWindow = window.open("", "_blank");
+  if (!printWindow) {
+    alert("Popup cetakan disekat. Sila benarkan popup untuk mencetak laporan.");
+    return;
+  }
+
+  printWindow.document.write(`
+    <!doctype html>
+    <html lang="ms">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Laporan PEREKODAN PBD</title>
+        <style>
+          * { box-sizing: border-box; }
+          body {
+            margin: 0;
+            background: #f4f6f8;
+            color: #18212f;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.45;
+          }
+          .print-page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 18mm;
+          }
+          .mb-4 { margin-bottom: 1rem; }
+          .text-center { text-align: center; }
+          .grid { display: grid; gap: 14px; }
+          .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .report-heading, .summary-grid { display: grid; gap: 14px; grid-template-columns: 1fr auto; }
+          .summary-grid { grid-template-columns: 2fr 1fr; margin-bottom: 16px; }
+          .eyebrow { color: #155e75; font-size: 11px; font-weight: 700; margin: 0 0 4px; text-transform: uppercase; }
+          h2 { font-size: 26px; margin: 0; }
+          h3 { font-size: 15px; margin: 0 0 8px; }
+          article, .report-meta div { border: 1px solid #d8dee8; border-radius: 6px; padding: 10px; }
+          .report-meta { display: grid; gap: 10px; grid-template-columns: repeat(2, 120px); }
+          dt { color: #657084; font-size: 11px; font-weight: 700; }
+          dd { font-size: 22px; font-weight: 800; margin: 2px 0 0; }
+          table { border-collapse: collapse; width: 100%; }
+          th, td { border: 1px solid #d8dee8; padding: 7px; text-align: left; vertical-align: top; }
+          th { background: #edf2f5; font-size: 11px; }
+          small, .tp-date { color: #657084; display: block; font-size: 10px; margin-top: 2px; }
+          .tp-cell, .average-cell { font-weight: 800; text-align: center; }
+          .summary-bars { display: grid; gap: 7px; }
+          .bar-row { align-items: center; display: grid; gap: 8px; grid-template-columns: 46px 1fr 32px; }
+          .bar-track { background: #edf2f5; border-radius: 999px; height: 8px; overflow: hidden; }
+          .bar-fill { background: #b45309; height: 100%; }
+          .large-number { color: #155e75; font-size: 34px; font-weight: 800; margin: 0; }
+          @media print {
+            @page { size: A4; margin: 0; }
+            body { background: #ffffff; }
+            .print-page { margin: 0; width: 210mm; min-height: 297mm; box-shadow: none; }
+            .grid-cols-2, .summary-grid, .report-heading { grid-template-columns: 1fr; }
+            th, td { break-inside: avoid; }
+          }
+          @media (max-width: 720px) {
+            .print-page { width: 100%; min-height: auto; padding: 18px; }
+            .grid-cols-2, .summary-grid, .report-heading, .report-meta { grid-template-columns: 1fr; }
+          }
+        </style>
+      </head>
+      <body>
+        <main class="print-page print-content mb-4">
+          ${source.innerHTML}
+        </main>
+      </body>
+    </html>
+  `);
+  printWindow.document.close();
+  printWindow.focus();
+  printWindow.print();
+}
+
+function saveLocalRecords() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+}
+
+function loadLocalRecords() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function unique(values) {
+  return [...new Set(values.filter(Boolean))];
+}
+
+function buildOptionHtml(allLabel, options) {
+  return (
+    `<option value="all">${escapeHtml(allLabel)}</option>` +
+    options.map(([value, label]) => `<option value="${escapeAttr(value)}">${escapeHtml(label)}</option>`).join("")
+  );
+}
+
+function restoreFilterValue(select, value) {
+  select.value = [...select.options].some((option) => option.value === value) ? value : "all";
+}
+
+function getRecordSubject(record) {
+  return record.subject || record.theme || "Tanpa Subjek";
+}
+
+function normalizeRecords(source) {
+  return source.map((record) => ({
+    ...record,
+    contentCode: String(record.contentCode || ""),
+    date: normalizeRecordDate(record.date),
+    learningCode: String(record.learningCode || ""),
+    tp: String(record.tp || ""),
+  }));
+}
+
+function normalizeRecordDate(value) {
+  if (!value) return "";
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value).slice(0, 10);
+  return new Intl.DateTimeFormat("en-CA", {
+    day: "2-digit",
+    month: "2-digit",
+    timeZone: "Asia/Kuala_Lumpur",
+    year: "numeric",
+  }).format(date);
+}
+
+function normalize(value) {
+  return String(value || "")
+    .trim()
+    .toUpperCase();
+}
+
+function splitStandardText(value) {
+  const text = String(value || "").trim();
+  const match = text.match(/^(\d+(?:\.\d+)*)(?:\s+(.+))?$/);
+  return {
+    code: match ? match[1] : text,
+    title: match && match[2] ? match[2] : text,
+  };
+}
+
+function escapeHtml(value) {
+  return String(value || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function escapeAttr(value) {
+  return escapeHtml(value);
+}
+
+function average(values) {
+  if (!values.length) return null;
+  return values.reduce((sum, value) => sum + value, 0) / values.length;
+}
+
+function formatAverage(value) {
+  return value ? value.toFixed(2) : "-";
+}
+
+function formatShortDate(value) {
+  const date = new Date(`${value}T00:00:00`);
+  return `${date.getDate()}/${date.getMonth() + 1}`;
+}
+
+function getTodayMalaysia() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "2-digit",
+    timeZone: "Asia/Kuala_Lumpur",
+    year: "numeric",
+  })
+    .formatToParts(new Date())
+    .reduce((result, part) => {
+      result[part.type] = part.value;
+      return result;
+    }, {});
+
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+function naturalSort(a, b) {
+  return a.localeCompare(b, undefined, { numeric: true });
+}
+
+window.printReport = printReport;
+init();
+
+</script>
+  </body>
+</html>
